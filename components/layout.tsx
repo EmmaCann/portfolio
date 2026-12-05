@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import type { Locale } from "@/lib/projects";
 import { contacts, cv, pathFor, strings } from "@/lib/site";
-import "@fontsource-variable/red-hat-display/wght.css";
 import "@fontsource-variable/red-hat-text/wght.css";
 import "./portfolio.css";
 
@@ -9,7 +8,7 @@ const prepareMotion = "document.documentElement.classList.add('m-enter','mo-js')
 
 export function Document({ locale, children }: { locale: Locale; children: ReactNode }) {
   return (
-    <html lang={locale} data-type="service" data-radius="soft" data-buttons="solid" data-motion="on" suppressHydrationWarning>
+    <html lang={locale} data-type="service" data-radius="sharp" data-buttons="arrow" data-motion="on" suppressHydrationWarning>
       {/* The App Router root document owns the pre-paint bootstrap. */}
       {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>
@@ -44,7 +43,7 @@ export function Header({ locale, slug }: { locale: Locale; slug?: string }) {
       <a className="skip skip-link" href="#content">{t.skip}</a>
         <div className="wrap header-inner">
           <a className="wordmark nav__logo" href={home} aria-label={`Emma Cannavò · ${t.home}`}>
-            <span className="mark" aria-hidden="true">ec<span>.</span></span>
+            <span className="mark" aria-hidden="true">EC</span>
             <span className="wordmark-name">Emma Cannavò</span>
           </a>
           <nav aria-label={t.navigation} className="primary-nav nav__links">
@@ -63,7 +62,7 @@ export function Header({ locale, slug }: { locale: Locale; slug?: string }) {
 export function CvLink({ locale, button = false }: { locale: Locale; button?: boolean }) {
   const file = cv[locale];
   return file && (
-    <a className={button ? "btn btn-secondary" : "footer-link"} href={file} download>
+    <a className={button ? "story-link" : "footer-link"} href={file} download>
       {strings[locale].download} <Arrow direction="down" />
     </a>
   );

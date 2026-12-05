@@ -25,6 +25,7 @@ function hasImage(image: ImageAsset) {
 
 function hasMedia(project: Project) {
   return project.cover && hasImage(project.cover)
+    && (!project.cover.responsive || hasFile(previewSource(project.cover.src, 128)))
     && (!project.teaser || hasImage(project.teaser))
     && (!project.mobile || hasImage(project.mobile))
     && (!project.demo || (hasFile(project.demo.src) && hasImage(project.demo.poster)
@@ -69,7 +70,7 @@ export const strings = {
     problem: "Il problema", contribution: "Il mio contributo", decision: "La scelta tecnica",
     workflow: "Il prodotto in uso", gallery: "Galleria", open: "Apri la schermata",
     visit: "Visita il progetto", thesisLink: "Leggi della tesi", next: "Progetto successivo",
-    roles: "Accessi per ruolo",
+    roles: "Accessi per ruolo", onThisPage: "In questa pagina",
     mediaPending: "Le schermate del progetto saranno disponibili dopo l’approvazione dei materiali.",
   },
   en: {
@@ -90,7 +91,7 @@ export const strings = {
     problem: "The problem", contribution: "My contribution", decision: "The technical decision",
     workflow: "The product in use", gallery: "Gallery", open: "Open screenshot",
     visit: "Visit the project", thesisLink: "Read about the thesis", next: "Next project",
-    roles: "Access by role",
+    roles: "Access by role", onThisPage: "On this page",
     mediaPending: "Project screenshots will be available once the material has been approved.",
   },
 } as const;

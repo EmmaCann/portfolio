@@ -36,7 +36,7 @@ export type Project = {
 };
 
 export const previewWidths = [640, 800, 1080] as const;
-export function previewSource(src: string, width: (typeof previewWidths)[number]) {
+export function previewSource(src: string, width: 128 | (typeof previewWidths)[number]) {
   return src.replace(/\.webp$/, `-${width}.webp`);
 }
 
