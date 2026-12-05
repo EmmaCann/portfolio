@@ -30,13 +30,15 @@ function Screenshot({ image, locale, priority = false, compact = false }: {
   );
 }
 
-function ProjectVisual({ project, locale, image = project.cover, priority = false, compact = false }: {
-  project: Project; locale: Locale; image?: ImageAsset; priority?: boolean; compact?: boolean;
+function ProjectVisual({ project, locale, image = project.cover, priority = false, compact = false, develop = false }: {
+  project: Project; locale: Locale; image?: ImageAsset; priority?: boolean; compact?: boolean; develop?: boolean;
 }) {
   if (!image) return null;
   return (
     <div className={`project-visual frame app-frame visual-${project.appearance}${project.mobile ? " has-mobile" : ""}`} data-visual>
-      <div className="screen"><Screenshot image={image} locale={locale} priority={priority} compact={compact} /></div>
+      <div className="screen" data-moment={develop ? "picture-develops" : undefined}>
+        <Screenshot image={image} locale={locale} priority={priority} compact={compact} />
+      </div>
       {project.mobile && <div className="screen mobile-screen"><Screenshot image={project.mobile} locale={locale} compact /></div>}
     </div>
   );
@@ -57,10 +59,10 @@ function Featured({ project, locale, first }: { project: Project; locale: Locale
             </div>
             <div>
               <p className="feature-summary">{copy.summary}</p>
-              <span className="read-link">{t.caseStudy} <Arrow /></span>
+              <span className="read-link feature-action">{t.caseStudy} <Arrow /></span>
             </div>
           </div>
-          <ProjectVisual project={project} locale={locale} />
+          <ProjectVisual project={project} locale={locale} develop={first} />
         </a>
       </div>
     </section>
@@ -107,28 +109,30 @@ export function Home({ locale }: { locale: Locale }) {
     <>
       <Header locale={locale} />
       <main id="content" tabIndex={-1}>
-        <section className="panel hero home-hero hero--split" data-enter data-hero="split">
+        <section className="panel hero home-hero" data-enter data-hero="editorial">
           <div className="wrap">
-            <div className="hero-grid grid hero-text">
-              <div className="hero__text">
-                <h1 data-enter-whole>
-                  <span className="hero-name">Emma{" "}<br />Cannavò<span>.</span></span>
-                  <span className="hero-role">{t.role}</span>
-                </h1>
-                <p className="hero-intro hero__lead">{t.intro}</p>
-                <div className="hero-actions btn-row">
-                  {lead && <a className="btn btn-primary btn--primary" href={`#${t.workId}`}>{t.explore}<Arrow direction="down" /></a>}
-                  <CvLink locale={locale} button />
+            <div className="hero-text">
+              <p className="hero-role hero__kicker">{t.role}</p>
+              <h1 className="hero-name" data-enter-whole>
+                <span>Emma</span>{" "}<span>Cannavò<span className="hero-period">.</span></span>
+              </h1>
+              <div className={`hero-grid${lead?.cover ? "" : " hero-grid--text"}`}>
+                <div className="hero__text">
+                  <p className="hero-intro hero__lead">{t.intro}</p>
+                  <div className="hero-actions btn-row">
+                    {lead && <a className="btn btn-primary btn--primary" href={`#${t.workId}`}>{t.explore}<Arrow direction="down" /></a>}
+                    <CvLink locale={locale} button />
+                  </div>
                 </div>
+                {lead?.cover && (
+                  <div className="hero-feature hero__media" data-enter-media>
+                    <a className="hero-project" href={pathFor(locale, lead.slug)}>
+                      <div className="hero-project-label"><span>{lead.name}</span><Arrow /></div>
+                      <ProjectVisual project={lead} locale={locale} image={lead.teaser ?? lead.cover} priority />
+                    </a>
+                  </div>
+                )}
               </div>
-              {lead?.cover && (
-                <div className="hero-feature hero__media" data-enter-media>
-                  <a className="hero-project" href={pathFor(locale, lead.slug)}>
-                    <div className="hero-project-label"><span>{lead.name}</span><Arrow /></div>
-                    <ProjectVisual project={lead} locale={locale} image={lead.teaser ?? lead.cover} priority />
-                  </a>
-                </div>
-              )}
             </div>
           </div>
         </section>
